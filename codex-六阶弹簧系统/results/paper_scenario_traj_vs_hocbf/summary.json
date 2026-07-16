@@ -1,0 +1,218 @@
+{
+  "scenario": "TTCBF-paper internal target (x3_des=3.0 m, x3_safe=3.5 m)",
+  "config": "/home/zw/TrajCBF/TCBF数值仿真实验/codex-六阶弹簧系统/configs/paper_internal_goal.yaml",
+  "formal_methods": [
+    "traj_cbf",
+    "hocbf_qp_slack"
+  ],
+  "chosen_hocbf_gains": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "hard_hocbf_screen": [
+    {
+      "gain": 1.0,
+      "full_execution": true,
+      "formal_figure_eligible": false,
+      "summary": {
+        "method": "hocbf_qp",
+        "success": true,
+        "failure_reason": null,
+        "min_h": -0.17063732301922485,
+        "first_violation_time": 1.741999999999919,
+        "min_traj_cbf_residual": -0.8522046637425792,
+        "min_hocbf_residual": -5.342537290085062,
+        "min_nested_hocbf": -23.5,
+        "max_abs_input": 5.0,
+        "max_slack": 0.0,
+        "slack_active_ratio": 0.0,
+        "stop_time": null,
+        "solve_count": 1500,
+        "solve_success_rate": 1.0,
+        "solve_seconds_median": 0.00015803300630068406,
+        "solve_seconds_p95": 0.00016034329892136156,
+        "solve_seconds_max": 0.00021766999270766973
+      }
+    },
+    {
+      "gain": 1.5,
+      "full_execution": true,
+      "formal_figure_eligible": false,
+      "summary": {
+        "method": "hocbf_qp",
+        "success": true,
+        "failure_reason": null,
+        "min_h": -0.5064896670927439,
+        "first_violation_time": 1.6899999999999247,
+        "min_traj_cbf_residual": -1.3324330822774615,
+        "min_hocbf_residual": 1.579228734247529,
+        "min_nested_hocbf": -76.109375,
+        "max_abs_input": 5.0,
+        "max_slack": 0.0,
+        "slack_active_ratio": 0.0,
+        "stop_time": 7.811000000000943,
+        "solve_count": 1500,
+        "solve_success_rate": 1.0,
+        "solve_seconds_median": 0.00015756800712551922,
+        "solve_seconds_p95": 0.0001596746536961291,
+        "solve_seconds_max": 0.0002370529982727021
+      }
+    },
+    {
+      "gain": 2.0,
+      "full_execution": false,
+      "formal_figure_eligible": false,
+      "summary": {
+        "method": "hocbf_qp",
+        "success": false,
+        "failure_reason": "HOCBF_INPUT_CONFLICT"
+      }
+    },
+    {
+      "gain": 2.5,
+      "full_execution": false,
+      "formal_figure_eligible": false,
+      "summary": {
+        "method": "hocbf_qp",
+        "success": false,
+        "failure_reason": "HOCBF_INPUT_CONFLICT"
+      }
+    },
+    {
+      "gain": 3.0,
+      "full_execution": false,
+      "formal_figure_eligible": false,
+      "summary": {
+        "method": "hocbf_qp",
+        "success": false,
+        "failure_reason": "HOCBF_INPUT_CONFLICT"
+      }
+    },
+    {
+      "gain": 3.5,
+      "full_execution": false,
+      "formal_figure_eligible": false,
+      "summary": {
+        "method": "hocbf_qp",
+        "success": false,
+        "failure_reason": "HOCBF_INPUT_CONFLICT"
+      }
+    },
+    {
+      "gain": 4.0,
+      "full_execution": false,
+      "formal_figure_eligible": false,
+      "summary": {
+        "method": "hocbf_qp",
+        "success": false,
+        "failure_reason": "HOCBF_INPUT_CONFLICT",
+        "min_h": 1.4999020203997877,
+        "first_violation_time": null,
+        "min_traj_cbf_residual": 2.9938078373068966,
+        "min_hocbf_residual": -3.13144452265756,
+        "min_nested_hocbf": 1.4999020203997877,
+        "max_abs_input": 5.0,
+        "max_slack": 0.0,
+        "slack_active_ratio": 0.0,
+        "stop_time": null,
+        "solve_count": 6,
+        "solve_success_rate": 0.8333333333333334,
+        "solve_seconds_median": 0.00015929950313875452,
+        "solve_seconds_p95": 0.00016266576130874455,
+        "solve_seconds_max": 0.00016366901400033385
+      }
+    },
+    {
+      "gain": 4.5,
+      "full_execution": false,
+      "formal_figure_eligible": false,
+      "summary": {
+        "method": "hocbf_qp",
+        "success": false,
+        "failure_reason": "HOCBF_INPUT_CONFLICT",
+        "min_h": 1.484133973151407,
+        "first_violation_time": null,
+        "min_traj_cbf_residual": 2.7941642414930814,
+        "min_hocbf_residual": -122.10821379246573,
+        "min_nested_hocbf": 1.484133973151407,
+        "max_abs_input": 5.0,
+        "max_slack": 0.0,
+        "slack_active_ratio": 0.0,
+        "stop_time": null,
+        "solve_count": 28,
+        "solve_success_rate": 0.9642857142857143,
+        "solve_seconds_median": 0.00015734950284240767,
+        "solve_seconds_p95": 0.00016123449604492633,
+        "solve_seconds_max": 0.00016816200513858348
+      }
+    },
+    {
+      "gain": 5.0,
+      "full_execution": false,
+      "formal_figure_eligible": false,
+      "summary": {
+        "method": "hocbf_qp",
+        "success": false,
+        "failure_reason": "HOCBF_INPUT_CONFLICT",
+        "min_h": 1.4460613539669904,
+        "first_violation_time": null,
+        "min_traj_cbf_residual": 2.5125837955312065,
+        "min_hocbf_residual": -220.4163055436927,
+        "min_nested_hocbf": 1.4460613539669904,
+        "max_abs_input": 5.0,
+        "max_slack": 0.0,
+        "slack_active_ratio": 0.0,
+        "stop_time": null,
+        "solve_count": 42,
+        "solve_success_rate": 0.9761904761904762,
+        "solve_seconds_median": 0.00015831349446671084,
+        "solve_seconds_p95": 0.00016371154415537604,
+        "solve_seconds_max": 0.0002933819923782721
+      }
+    }
+  ],
+  "methods": [
+    {
+      "method": "traj_cbf",
+      "success": true,
+      "failure_reason": null,
+      "min_h": 0.2578872771079046,
+      "first_violation_time": null,
+      "min_traj_cbf_residual": 0.07945931828887753,
+      "min_hocbf_residual": -275.15142604063095,
+      "min_nested_hocbf": -27.778024504187798,
+      "max_abs_input": 4.7566349116694235,
+      "max_slack": 0.0,
+      "slack_active_ratio": 0.0,
+      "stop_time": 7.308000000000775,
+      "solve_count": 1500,
+      "solve_success_rate": 1.0,
+      "solve_seconds_median": 0.0031795599934412166,
+      "solve_seconds_p95": 0.004471562854450399,
+      "solve_seconds_max": 0.10168386199802626
+    },
+    {
+      "method": "hocbf_qp_slack",
+      "success": true,
+      "failure_reason": null,
+      "min_h": -0.1706373230286482,
+      "first_violation_time": 1.741999999999919,
+      "min_traj_cbf_residual": -0.8522046637552374,
+      "min_hocbf_residual": -5.342537290135823,
+      "min_nested_hocbf": -23.5,
+      "max_abs_input": 5.0,
+      "max_slack": 3.6895642097078962e-09,
+      "slack_active_ratio": 0.5526298246783548,
+      "stop_time": null,
+      "solve_count": 1500,
+      "solve_success_rate": 1.0,
+      "solve_seconds_median": 0.00016549899737583473,
+      "solve_seconds_p95": 0.00016784314793767409,
+      "solve_seconds_max": 0.00020399900677148253
+    }
+  ]
+}

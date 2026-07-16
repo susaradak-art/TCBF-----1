@@ -1,0 +1,51 @@
+# TTCBF 论文的三级弹簧质量场景：目标在安全边界内侧。
+# 该文件独立于 main_boundary_goal.yaml，绝不覆盖原 h->0 边界实验。
+physics:
+  mass: 1.0
+  stiffness: 5.0
+  input_limit: 5.0
+  desired_z3: 1.0       # 物理坐标 x3_des=3.0 m 的偏移坐标值
+  safe_z3: 1.5          # 物理坐标 x3_safe=3.5 m 的偏移坐标值
+  initial_state: [0.0, 0.0, 0.0, 2.0, 1.0, 0.0]
+
+simulation:
+  control_period: 0.01
+  ode_step: 0.001
+  end_time: 15.0
+
+trajectory:
+  horizon: 1.0
+  degree: 11
+  collocation_count: 51
+  max_constraint_refinements: 100
+  gamma: 2.0
+  position_weight: 0.1
+  input_tracking_weight: 0.08
+  terminal_weights: [1.0, 0.1, 0.01, 0.001, 0.0001, 0.00001]
+
+# 先按升序尝试严格的等增益 HOCBF-QP；这只是固定的可行性筛选，
+# 不生成参数敏感性图。全部失败后，回退到参考源码同样的 k_i=1 slack 版本。
+hocbf:
+  hard_gain_candidates: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
+  slack_gain: 1.0
+  slack_weight: 1.0e8
+  nested_tolerance: 1.0e-9
+
+nominal_controller:
+  pole: 2.0
+
+stopping:
+  h: 0.02
+  position: 0.02
+  velocity: 0.02
+  acceleration: 0.05
+  input: 0.10
+  hold_time: 1.0
+
+solver:
+  trajectory_solver: CLARABEL
+  clarabel_tolerance: 1.0e-10
+  continuous_constraint_tolerance: 1.0e-5
+  eps_abs: 1.0e-7
+  eps_rel: 1.0e-7
+  max_iter: 20000

@@ -1,0 +1,63 @@
+# 固定的六阶弹簧–质量边界目标数值实验；不进行参数敏感性扫描。
+physics:
+  mass: 1.0
+  stiffness: 5.0
+  input_limit: 5.0
+  safe_z3: 1.5
+  initial_state: [0.0, 0.0, 0.0, 2.0, 1.0, 0.0]
+
+simulation:
+  control_period: 0.01
+  ode_step: 0.001
+  end_time: 15.0
+
+trajectory:
+  horizon: 1.0
+  degree: 11
+  # 基础网格只负责 QP 的初始离散化；随后在输入/安全多项式的解析极值点
+  # 补充同一硬约束，因此连续时间约束不依赖“越密越慢”的网格。
+  collocation_count: 51
+  dense_check_count: 2001
+  # 最多 100 次只是同一半无限约束的极值节点生成；超过上限即如实记录
+  # 连续时间硬约束未达到数值容差，而不启用 slack 或替代控制。
+  max_constraint_refinements: 100
+  # gamma=2.0 is the fixed value that passes the prescribed one-horizon
+  # feasibility gate and completes the actual ODE boundary-stop task.
+  gamma: 2.0
+  # 两种主方法共同采用温和的边界逼近代价。此前过大的终端权重会迫使
+  # 预测在 1 s 内过快贴边，从而在真实 ODE 后续状态下与 |u|≤5 冲突。
+  position_weight: 0.1
+  input_tracking_weight: 0.08
+  terminal_weights: [1.0, 0.1, 0.01, 0.001, 0.0001, 0.00001]
+
+# 预先声明的 HOCBF 增益确定规则。运行时按顺序采用第一个通过初始嵌套可行性
+# 检查的候选；正式主对比仅使用最终写入 summary.json 的那一组，不做扫描结论。
+hocbf:
+  # Fixed after a pre-run feasibility gate: k=5.0 satisfies the six nested
+  # initial conditions and the same horizon-HOCBF ODE task. No gain scan is
+  # part of the final experiment or its plotted results.
+  gain_candidates: [5.00]
+  nested_tolerance: 1.0e-9
+
+nominal_controller:
+  pole: 2.0
+
+stopping:
+  h: 0.02
+  position: 0.02
+  velocity: 0.02
+  acceleration: 0.05
+  input: 0.10
+  hold_time: 1.0
+
+solver:
+  # OSQP stalled near active trajectory constraints; CLARABEL solves the same
+  # convex QP accurately without changing variables, cost, or constraints.
+  trajectory_solver: CLARABEL
+  clarabel_tolerance: 1.0e-10
+  # 仅用于判定 CLARABEL 浮点解的连续时间硬约束残差；不是安全裕度，
+  # QP 中仍然使用 u∈[-5,5] 和 residual≥0。
+  continuous_constraint_tolerance: 1.0e-5
+  eps_abs: 1.0e-7
+  eps_rel: 1.0e-7
+  max_iter: 20000

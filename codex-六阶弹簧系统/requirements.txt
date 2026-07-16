@@ -1,0 +1,8 @@
+numpy>=1.26
+scipy>=1.11
+cvxpy>=1.4
+osqp>=0.6
+PyYAML>=6.0
+matplotlib>=3.8
+SciencePlots>=2.1
+

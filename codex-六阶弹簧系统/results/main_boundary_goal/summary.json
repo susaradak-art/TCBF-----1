@@ -1,0 +1,71 @@
+{
+  "hocbf_gains": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "initial_nested_hocbf": [
+    1.5,
+    7.5,
+    37.5,
+    182.5,
+    837.5,
+    3462.5
+  ],
+  "methods": [
+    {
+      "method": "traj_cbf_horizon",
+      "success": true,
+      "failure_reason": null,
+      "min_h": 0.00043211323806979784,
+      "first_violation_time": null,
+      "min_traj_cbf_residual": 0.000310474224662737,
+      "min_hocbf_residual": -1210.0390771548603,
+      "min_nested_hocbf": 0.00043211323806979784,
+      "max_abs_input": 4.189535386700767,
+      "stop_time": 9.289000000000291,
+      "solve_count": 1500,
+      "solve_success_rate": 1.0,
+      "solve_seconds_median": 0.003212318006262649,
+      "solve_seconds_p95": 0.015553399347117868,
+      "solve_seconds_max": 0.08524394499545451
+    },
+    {
+      "method": "hocbf_horizon",
+      "success": false,
+      "failure_reason": "CONTINUOUS_CONSTRAINT_VIOLATION",
+      "min_h": 1.4901433644151538,
+      "first_violation_time": null,
+      "min_traj_cbf_residual": 2.8525561652684646,
+      "min_hocbf_residual": 4510.5253958036665,
+      "min_nested_hocbf": 1.4901433644151538,
+      "max_abs_input": 4.189535495233035,
+      "stop_time": null,
+      "solve_count": 24,
+      "solve_success_rate": 0.9583333333333334,
+      "solve_seconds_median": 0.07388281299790833,
+      "solve_seconds_p95": 1.6659514614519113,
+      "solve_seconds_max": 2.1818406370002776
+    },
+    {
+      "method": "hocbf_qp",
+      "success": false,
+      "failure_reason": "HOCBF_INPUT_CONFLICT",
+      "min_h": 1.4497663205917903,
+      "first_violation_time": null,
+      "min_traj_cbf_residual": 2.5362757281022446,
+      "min_hocbf_residual": -228.75942128265436,
+      "min_nested_hocbf": 1.4497663205917903,
+      "max_abs_input": 5.0,
+      "stop_time": null,
+      "solve_count": 41,
+      "solve_success_rate": 0.975609756097561,
+      "solve_seconds_median": 0.00015849899500608444,
+      "solve_seconds_p95": 0.00016495499585289508,
+      "solve_seconds_max": 0.0002096109965350479
+    }
+  ]
+}
